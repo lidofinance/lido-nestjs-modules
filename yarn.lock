@@ -3055,7 +3055,7 @@ __metadata:
     "@nestjs/common": ^11.2.8
     "@nestjs/core": ^11.2.8
     "@nestjs/testing": ^11.2.8
-    piscina: 4.9.3
+    piscina: ^4.9.4
     reflect-metadata: ^0.1.13
     rxjs: ^7.5.2
   peerDependencies:
@@ -14538,15 +14538,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"piscina@npm:4.9.3":
-  version: 4.9.3
-  resolution: "piscina@npm:4.9.3"
+"piscina@npm:^4.9.4":
+  version: 4.9.4
+  resolution: "piscina@npm:4.9.4"
   dependencies:
     "@napi-rs/nice": ^1.0.1
   dependenciesMeta:
     "@napi-rs/nice":
       optional: true
-  checksum: 3cae0bef2c5a9f9c23ef962b91c6978184f11b968fe0c8583881999f03cb05517405b1d70204173caadce35778b2aa1b282c282781a9b9e5090c695884d3af11
+  checksum: c2a3143c58abad830af68dc12bed0891734f0e820d43db8c536119274c751f92b9b1f924e414ec85fc6384ae39347ea8c3634a3cb9cd602911f37dc17e6be2f4
   languageName: node
   linkType: hard
 
