@@ -2,13 +2,10 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
+import { execSync } from 'child_process';
 import * as tslib from 'tslib';
 import ts from 'typescript';
 import glob from 'glob';
-import {
-  topologicallySort,
-  listWorkspaces,
-} from '@lidofinance/yarn-workspaces-list';
 import typescript from 'rollup-plugin-typescript2';
 import del from 'rollup-plugin-delete';
 import resolve from '@rollup/plugin-node-resolve';
@@ -21,6 +18,40 @@ const excludedWorkspaces = ['.'];
 const extensions = ['.ts', '.d.ts'];
 const commonExternal = [];
 
+const listWorkspaces = () =>
+  execSync('yarn workspaces list --json --verbose', {
+    cwd: __dirname,
+    encoding: 'utf-8',
+  })
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => JSON.parse(line));
+
+// dependencies first
+const topologicallySort = (workspaces) => {
+  const byLocation = new Map(workspaces.map((w) => [w.location, w]));
+  const visited = new Set();
+  const sorted = [];
+
+  const visit = (workspace, stack = new Set()) => {
+    if (visited.has(workspace.location)) return;
+    if (stack.has(workspace.location)) {
+      throw new Error(`Workspace dependency cycle at '${workspace.location}'`);
+    }
+    stack.add(workspace.location);
+    workspace.workspaceDependencies
+      .map((location) => byLocation.get(location))
+      .filter(Boolean)
+      .forEach((dependency) => visit(dependency, stack));
+    stack.delete(workspace.location);
+    visited.add(workspace.location);
+    sorted.push(workspace);
+  };
+
+  workspaces.forEach((workspace) => visit(workspace));
+  return sorted;
+};
+
 const errors = {
   MIGRATION_FILENAME_WRONG: (filePath, filenameRegExp) =>
     `Migration file name '${filePath}' does not comply with the pattern '${filenameRegExp}'`,
@@ -30,7 +61,7 @@ const errors = {
 };
 
 export default async () => {
-  const packages = await listWorkspaces();
+  const packages = listWorkspaces();
   const filteredPackages = packages.filter(
     ({ location }) => !excludedWorkspaces.includes(location),
   );
