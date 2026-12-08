@@ -1940,7 +1940,7 @@ __metadata:
     rxjs: ^7.5.2
     stream-chain: ^2.2.5
     stream-json: ^1.8.0
-    zod: ^3.23.0
+    zod: ^4.6.6
   peerDependencies:
     "@mikro-orm/core": ^6.6.10
     "@mikro-orm/knex": ^6.6.10
@@ -11848,9 +11848,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"zod@npm:^3.23.0":
-  version: 3.25.76
-  resolution: "zod@npm:3.25.76"
-  checksum: c9a403a62b329188a5f6bd24d5d935d2bba345f7ab8151d1baa1505b5da9f227fb139354b043711490c798e91f3df75991395e40142e6510a4b16409f302b849
+"zod@npm:^4.6.6":
+  version: 4.6.6
+  resolution: "zod@npm:4.6.6"
+  checksum: 9274ef2492f25549ade182f5142dff1093c7a9578152eb91a18d891f0b4a86445ac1b2dde37f457e749c1f8fba32f708a733c39017cf51a3bf18aebf294f5db6
   languageName: node
   linkType: hard
